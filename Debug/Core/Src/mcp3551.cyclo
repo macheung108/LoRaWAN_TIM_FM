@@ -1,0 +1,6 @@
+../Core/Src/mcp3551.c:32:13:delay_us	2
+../Core/Src/mcp3551.c:47:13:cs_low	1
+../Core/Src/mcp3551.c:54:13:cs_high	1
+../Core/Src/mcp3551.c:63:20:mcp3551_data_rdy	1
+../Core/Src/mcp3551.c:71:9:mcp3551_read	5
+../Core/Src/mcp3551.c:116:9:mcp3551_mV	3

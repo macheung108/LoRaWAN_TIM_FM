@@ -1,0 +1,12 @@
+../Core/Src/sensor.c:162:13:clear_all_pins	32	static
+../Core/Src/sensor.c:190:14:compute_parallel_ohms	32	static
+../Core/Src/sensor.c:204:13:print_mask	24	static
+../Core/Src/sensor.c:223:13:set_resistor_mask	56	static
+../Core/Src/sensor.c:263:13:select_mux_channel	16	static
+../Core/Src/sensor.c:397:9:adc1_read	72	static
+../Core/Src/sensor.c:553:15:calculate_rref_equivalent	32	static
+../Core/Src/sensor.c:575:6:sensor_hw_init	8	static
+../Core/Src/sensor.c:599:6:sensor_hw_deinit	8	static
+../Core/Src/sensor.c:617:6:sensor_adaptive_select	104	static
+../Core/Src/sensor.c:737:13:sensor_measurement_loop	136	static
+../Core/Src/sensor.c:865:8:battery_measurement_loop	16	static
