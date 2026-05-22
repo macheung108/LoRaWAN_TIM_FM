@@ -1,0 +1,13 @@
+../Drivers/STM32U5xx_HAL_Driver/Inc/stm32u5xx_ll_spi.h:874:22:LL_SPI_SetTransferSize	1
+../Drivers/STM32U5xx_HAL_Driver/Inc/stm32u5xx_ll_spi.h:1047:22:LL_SPI_StartMasterTransfer	1
+../Drivers/STM32U5xx_HAL_Driver/Inc/stm32u5xx_ll_spi.h:1489:22:LL_SPI_SetFIFOThreshold	1
+../Drivers/STM32U5xx_HAL_Driver/Inc/stm32u5xx_ll_spi.h:1721:26:LL_SPI_IsActiveFlag_RXP	2
+../Drivers/STM32U5xx_HAL_Driver/Inc/stm32u5xx_ll_spi.h:1732:26:LL_SPI_IsActiveFlag_TXP	2
+../Drivers/STM32U5xx_HAL_Driver/Inc/stm32u5xx_ll_spi.h:2418:25:LL_SPI_ReceiveData8	1
+../Drivers/STM32U5xx_HAL_Driver/Inc/stm32u5xx_ll_spi.h:2457:22:LL_SPI_TransmitData8	1
+../LBM/smtc_hal_u5/smtc_hal_spi.c:109:6:hal_spi_init	3
+../LBM/smtc_hal_u5/smtc_hal_spi.c:161:6:hal_spi_de_init	1
+../LBM/smtc_hal_u5/smtc_hal_spi.c:169:10:hal_spi_in_out	3
+../LBM/smtc_hal_u5/smtc_hal_spi.c:188:6:HAL_SPI_MspInit	5
+../LBM/smtc_hal_u5/smtc_hal_spi.c:245:6:HAL_SPI_MspDeInit	3
+../LBM/smtc_hal_u5/smtc_hal_spi.c:280:20:hal_spi_get_handle	1

@@ -1,0 +1,8 @@
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_multicast/smtc_multicast.c:118:6:smtc_multicast_init	24	static
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_multicast/smtc_multicast.c:136:28:smtc_multicast_set_group_address	24	static
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_multicast/smtc_multicast.c:157:28:smtc_multicast_get_group_address	24	static
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_multicast/smtc_multicast.c:171:28:smtc_multicast_set_fcnt_down_range	24	static
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_multicast/smtc_multicast.c:191:28:smtc_multicast_get_fcnt_down_range	24	static
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_multicast/smtc_multicast.c:206:28:smtc_multicast_set_group_keys	24	static
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_multicast/smtc_multicast.c:240:28:smtc_multicast_get_running_status	24	static
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_multicast/smtc_multicast.c:254:28:smtc_multicast_derive_group_keys	24	static

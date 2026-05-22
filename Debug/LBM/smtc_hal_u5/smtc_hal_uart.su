@@ -1,0 +1,11 @@
+../LBM/smtc_hal_u5/smtc_hal_uart.c:87:6:uart3_init	16	static
+../LBM/smtc_hal_u5/smtc_hal_uart.c:109:6:uart3_deinit	8	static
+../LBM/smtc_hal_u5/smtc_hal_uart.c:114:6:uart1_init	8	static
+../LBM/smtc_hal_u5/smtc_hal_uart.c:133:6:uart1_deinit	8	static
+../LBM/smtc_hal_u5/smtc_hal_uart.c:138:6:uart3_dma_start_rx	16	static
+../LBM/smtc_hal_u5/smtc_hal_uart.c:144:6:uart3_dma_stop_rx	8	static
+../LBM/smtc_hal_u5/smtc_hal_uart.c:149:6:uart3_tx	16	static
+../LBM/smtc_hal_u5/smtc_hal_uart.c:154:6:uart1_tx	16	static
+../LBM/smtc_hal_u5/smtc_hal_uart.c:159:6:HAL_UART_MspInit	56	static
+../LBM/smtc_hal_u5/smtc_hal_uart.c:221:6:HAL_UART_MspDeInit	16	static
+../LBM/smtc_hal_u5/smtc_hal_uart.c:241:6:DMA2_Channel5_IRQHandler	8	static

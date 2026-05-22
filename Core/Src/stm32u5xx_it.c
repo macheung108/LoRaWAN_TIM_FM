@@ -22,6 +22,8 @@
 #include "stm32u5xx_it.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "smtc_hal_dbg_trace.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -55,10 +57,10 @@
 /* USER CODE END 0 */
 
 /* External variables --------------------------------------------------------*/
+extern DMA_HandleTypeDef handle_GPDMA1_Channel1;
 extern ADC_HandleTypeDef hadc1;
+extern LPTIM_HandleTypeDef hlptim1;
 extern RTC_HandleTypeDef hrtc;
-extern TIM_HandleTypeDef htim2;
-extern TIM_HandleTypeDef htim3;
 /* USER CODE BEGIN EV */
 
 /* USER CODE END EV */
@@ -84,7 +86,7 @@ void NMI_Handler(void)
 /**
   * @brief This function handles Hard fault interrupt.
   */
-void HardFault_Handler(void)
+__weak void HardFault_Handler(void)
 {
   /* USER CODE BEGIN HardFault_IRQn 0 */
 
@@ -204,15 +206,29 @@ void SysTick_Handler(void)
 /**
   * @brief This function handles RTC non-secure interrupt.
   */
-void RTC_IRQHandler(void)
+__weak void RTC_IRQHandler(void)
 {
   /* USER CODE BEGIN RTC_IRQn 0 */
 
   /* USER CODE END RTC_IRQn 0 */
-  HAL_RTCEx_WakeUpTimerIRQHandler(&hrtc);
+  HAL_RTC_AlarmIRQHandler(&hrtc);
   /* USER CODE BEGIN RTC_IRQn 1 */
 
   /* USER CODE END RTC_IRQn 1 */
+}
+
+/**
+  * @brief This function handles GPDMA1 Channel 0 global interrupt.
+  */
+void GPDMA1_Channel1_IRQHandler(void)
+{
+  /* USER CODE BEGIN GPDMA1_Channel0_IRQn 0 */
+
+  /* USER CODE END GPDMA1_Channel0_IRQn 0 */
+  HAL_DMA_IRQHandler(&handle_GPDMA1_Channel1);
+  /* USER CODE BEGIN GPDMA1_Channel0_IRQn 1 */
+
+  /* USER CODE END GPDMA1_Channel0_IRQn 1 */
 }
 
 /**
@@ -230,33 +246,60 @@ void ADC1_IRQHandler(void)
 }
 
 /**
-  * @brief This function handles TIM2 global interrupt.
+  * @brief This function handles LPTIM1 global interrupt.
   */
-void TIM2_IRQHandler(void)
+__weak void LPTIM1_IRQHandler(void)
 {
-  /* USER CODE BEGIN TIM2_IRQn 0 */
-////////////////
-  /* USER CODE END TIM2_IRQn 0 */
-  HAL_TIM_IRQHandler(&htim2);
-  /* USER CODE BEGIN TIM2_IRQn 1 */
-////////////////
-  /* USER CODE END TIM2_IRQn 1 */
-}
+  /* USER CODE BEGIN LPTIM1_IRQn 0 */
 
-/**
-  * @brief This function handles TIM3 global interrupt.
-  */
-void TIM3_IRQHandler(void)
-{
-  /* USER CODE BEGIN TIM3_IRQn 0 */
-//
-  /* USER CODE END TIM3_IRQn 0 */
-  HAL_TIM_IRQHandler(&htim3);
-  /* USER CODE BEGIN TIM3_IRQn 1 */
-//
-  /* USER CODE END TIM3_IRQn 1 */
+  /* USER CODE END LPTIM1_IRQn 0 */
+  HAL_LPTIM_IRQHandler(&hlptim1);
+  /* USER CODE BEGIN LPTIM1_IRQn 1 */
+
+  /* USER CODE END LPTIM1_IRQn 1 */
 }
 
 /* USER CODE BEGIN 1 */
+void TIM4_IRQHandler(void)
+{
+    TIM4->SR = 0;
 
+    static uint32_t toggle_count = 0;
+    toggle_count++;
+
+    if (toggle_count >= 20)
+    {
+//    	SMTC_HAL_TRACE_INFO("toggle done\r\n");
+        // Stop TIM4 counter and disable output
+        TIM4->CR1 &= ~TIM_CR1_CEN;
+        TIM4->CCER &= ~TIM_CCER_CC3E;
+
+        // Force OC3 output low
+        TIM4->CCMR2 = (TIM4->CCMR2 & ~TIM_CCMR2_OC3M_Msk) | (0x04 << TIM_CCMR2_OC3M_Pos);  // force inactive
+        TIM4->CCER |= TIM_CCER_CC3E;
+        TIM4->EGR = TIM_EGR_UG;
+        TIM4->CCER &= ~TIM_CCER_CC3E;
+        // Restore toggle mode for next run
+        TIM4->CCMR2 = (TIM4->CCMR2 & ~TIM_CCMR2_OC3M_Msk) | (0x03 << TIM_CCMR2_OC3M_Pos);
+        toggle_count = 0;  /* Reset for next measurement */
+
+    }
+}
+
+//void TIM4_IRQHandler(void)
+//{
+//    TIM4->SR = 0;
+//
+//    static uint32_t toggle_count = 0;
+//    toggle_count++;
+//
+//    SMTC_HAL_TRACE_INFO("T4: %lu PB8=%lu\r\n", toggle_count, (GPIOB->IDR >> 8) & 1);
+//
+//    if (toggle_count >= 20)
+//    {
+//        TIM4->CCER &= ~TIM_CCER_CC3E;
+//        TIM4->CR1 &= ~TIM_CR1_CEN;
+//        toggle_count = 0;
+//    }
+//}
 /* USER CODE END 1 */

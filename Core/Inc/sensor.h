@@ -15,12 +15,13 @@
 extern "C" {
 #endif
 
-extern ADC_HandleTypeDef hadc1;
-extern TIM_HandleTypeDef htim2;
-
 /* ========================================================================== */
 /*                            Data Structures                                 */
 /* ========================================================================== */
+//extern ADC_HandleTypeDef hadc1;
+//extern TIM_HandleTypeDef htim2;
+
+double read_sensor(int s);
 
 /**
  * @enum leak_status_t
@@ -83,6 +84,8 @@ void sensor_hw_init(void);
  * - Set GPIOs to low-power state
  */
 void sensor_hw_deinit(void);
+
+void sensor_gpio_init(void);
 
 /* ========================================================================== */
 /*                            Calibration                                     */

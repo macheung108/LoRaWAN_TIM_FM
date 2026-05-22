@@ -1,0 +1,2 @@
+../LBM/smtc_hal_u5/smtc_hal_trace.c:78:6:hal_trace_print_var	16	static
+../LBM/smtc_hal_u5/smtc_hal_trace.c:86:6:hal_trace_print	272	static

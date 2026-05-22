@@ -1,0 +1,6 @@
+../LBM/smtc_hal_u5/smtc_hal_flash.c:108:10:hal_flash_get_page_size	4	static
+../LBM/smtc_hal_u5/smtc_hal_flash.c:113:9:hal_flash_erase_page	48	static
+../LBM/smtc_hal_u5/smtc_hal_flash.c:177:10:hal_flash_write_buffer	40	static
+../LBM/smtc_hal_u5/smtc_hal_flash.c:242:6:hal_flash_read_buffer	32	static
+../LBM/smtc_hal_u5/smtc_hal_flash.c:302:17:flash_get_page	24	static
+../LBM/smtc_hal_u5/smtc_hal_flash.c:325:17:flash_get_bank	24	static

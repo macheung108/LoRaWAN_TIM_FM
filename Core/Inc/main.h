@@ -29,8 +29,6 @@ extern "C" {
 /* Includes ------------------------------------------------------------------*/
 #include "stm32u5xx_hal.h"
 
-#include "stm32u5xx_nucleo.h"
-
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -67,20 +65,40 @@ void Error_Handler(void);
 #define RESISTOR_NETWORK_CHANNEL_1_GPIO_Port GPIOC
 #define ADC1_IN3_Pin GPIO_PIN_2
 #define ADC1_IN3_GPIO_Port GPIOC
+#define SX1262_RST_Pin GPIO_PIN_0
+#define SX1262_RST_GPIO_Port GPIOA
 #define RESISTOR_NETWORK_CHANNEL_4_Pin GPIO_PIN_1
 #define RESISTOR_NETWORK_CHANNEL_4_GPIO_Port GPIOA
 #define RESISTOR_NETWORK_CHANNEL_5_Pin GPIO_PIN_2
 #define RESISTOR_NETWORK_CHANNEL_5_GPIO_Port GPIOA
 #define RESISTOR_NETWORK_CHANNEL_3_Pin GPIO_PIN_4
 #define RESISTOR_NETWORK_CHANNEL_3_GPIO_Port GPIOA
-#define MCP3551_DRDY_Pin GPIO_PIN_6
-#define MCP3551_DRDY_GPIO_Port GPIOA
+#define SPI1_MISO_Pin GPIO_PIN_6
+#define SPI1_MISO_GPIO_Port GPIOA
 #define RESISTOR_NETWORK_CHANNEL_2_Pin GPIO_PIN_0
 #define RESISTOR_NETWORK_CHANNEL_2_GPIO_Port GPIOB
+#define MODEM_PONOFF_Pin GPIO_PIN_1
+#define MODEM_PONOFF_GPIO_Port GPIOB
+#define MODEM_MDM_ISON_Pin GPIO_PIN_2
+#define MODEM_MDM_ISON_GPIO_Port GPIOB
+#define MODEM_LED_Pin GPIO_PIN_14
+#define MODEM_LED_GPIO_Port GPIOB
+#define MODEM_RESERVED_Pin GPIO_PIN_15
+#define MODEM_RESERVED_GPIO_Port GPIOB
 #define RESISTOR_NETWORK_CHANNEL_6_Pin GPIO_PIN_6
 #define RESISTOR_NETWORK_CHANNEL_6_GPIO_Port GPIOC
+#define SX1262_ANT_SW_Pin GPIO_PIN_7
+#define SX1262_ANT_SW_GPIO_Port GPIOC
 #define MCP3551CS_Pin GPIO_PIN_9
 #define MCP3551CS_GPIO_Port GPIOC
+#define SX1262_NSS_Pin GPIO_PIN_8
+#define SX1262_NSS_GPIO_Port GPIOA
+#define MCP3551_DRDY_Pin GPIO_PIN_11
+#define MCP3551_DRDY_GPIO_Port GPIOC
+#define SX1262_BUSY_Pin GPIO_PIN_3
+#define SX1262_BUSY_GPIO_Port GPIOB
+#define SX1262_DIO1_Pin GPIO_PIN_4
+#define SX1262_DIO1_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 

@@ -1,0 +1,2 @@
+../LBM/radio_hal/radio_utilities.c:79:6:radio_utilities_set_tx_power_offset	16	static
+../LBM/radio_hal/radio_utilities.c:84:8:radio_utilities_get_tx_power_offset	4	static

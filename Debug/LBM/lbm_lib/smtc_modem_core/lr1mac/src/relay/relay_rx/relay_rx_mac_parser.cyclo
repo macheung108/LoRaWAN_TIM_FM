@@ -1,0 +1,8 @@
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/relay/relay_rx/relay_rx_mac_parser.c:199:6:relay_rx_mac_parser	1
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/relay/relay_rx/relay_rx_mac_parser.c:209:13:relay_mac_update_config_relay_parser	15
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/relay/relay_rx/relay_rx_mac_parser.c:364:13:relay_mac_update_joinreq_list_parser	19
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/relay/relay_rx/relay_rx_mac_parser.c:456:13:relay_mac_add_trusted_ed_parser	3
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/relay/relay_rx/relay_rx_mac_parser.c:497:13:relay_mac_manage_trusted_ed_parser	5
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/relay/relay_rx/relay_rx_mac_parser.c:537:13:relay_mac_manage_fwd_list_parser	3
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/relay/relay_rx/relay_rx_mac_parser.c:573:17:concatenate_byte_lsb_to_uint32	1
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/relay/relay_rx/relay_rx_mac_parser.c:579:17:get_symbol_time_ms	6

@@ -1,0 +1,11 @@
+../LBM/radio_hal/ral_sx126x_bsp.c:239:6:ral_sx126x_bsp_get_reg_mode	16	static
+../LBM/radio_hal/ral_sx126x_bsp.c:244:6:ral_sx126x_bsp_get_rf_switch_cfg	16	static
+../LBM/radio_hal/ral_sx126x_bsp.c:249:6:ral_sx126x_bsp_get_tx_cfg	32	static
+../LBM/radio_hal/ral_sx126x_bsp.c:317:6:ral_sx126x_bsp_get_xosc_cfg	24	static
+../LBM/radio_hal/ral_sx126x_bsp.c:324:6:ral_sx126x_bsp_get_trim_cap	24	static
+../LBM/radio_hal/ral_sx126x_bsp.c:329:6:ral_sx126x_bsp_get_rx_boost_cfg	16	static
+../LBM/radio_hal/ral_sx126x_bsp.c:334:6:ral_sx126x_bsp_get_ocp_value	16	static
+../LBM/radio_hal/ral_sx126x_bsp.c:339:6:ral_sx126x_bsp_get_lora_cad_det_peak	16	static
+../LBM/radio_hal/ral_sx126x_bsp.c:345:14:ral_sx126x_bsp_get_instantaneous_tx_power_consumption	32	static
+../LBM/radio_hal/ral_sx126x_bsp.c:411:14:ral_sx126x_bsp_get_instantaneous_gfsk_rx_power_consumption	24	static
+../LBM/radio_hal/ral_sx126x_bsp.c:432:14:ral_sx126x_bsp_get_instantaneous_lora_rx_power_consumption	24	static

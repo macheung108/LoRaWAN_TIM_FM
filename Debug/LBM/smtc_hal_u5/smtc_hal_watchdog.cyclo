@@ -1,0 +1,2 @@
+../LBM/smtc_hal_u5/smtc_hal_watchdog.c:78:6:hal_watchdog_init	2
+../LBM/smtc_hal_u5/smtc_hal_watchdog.c:91:6:hal_watchdog_reload	1

@@ -1,0 +1,17 @@
+C:/Users/RnD-Evteam1/STM32CubeIDE/workspace_1.19.0/loraWAN_Relay_Porting_With_Sensor_ADC1/LBM/lbm_lib/smtc_modem_core/smtc_ral/src/ral.h:261:28:ral_set_lora_cad	1
+C:/Users/RnD-Evteam1/STM32CubeIDE/workspace_1.19.0/loraWAN_Relay_Porting_With_Sensor_ADC1/LBM/lbm_lib/smtc_modem_core/smtc_ral/src/ral.h:402:28:ral_set_dio_irq_params	1
+C:/Users/RnD-Evteam1/STM32CubeIDE/workspace_1.19.0/loraWAN_Relay_Porting_With_Sensor_ADC1/LBM/lbm_lib/smtc_modem_core/smtc_ral/src/ral.h:1008:28:ral_get_lora_cad_det_peak	1
+C:/Users/RnD-Evteam1/STM32CubeIDE/workspace_1.19.0/loraWAN_Relay_Porting_With_Sensor_ADC1/LBM/lbm_lib/smtc_modem_core/smtc_ralf/src/ralf.h:128:28:ralf_setup_lora_cad	1
+C:/Users/RnD-Evteam1/STM32CubeIDE/workspace_1.19.0/loraWAN_Relay_Porting_With_Sensor_ADC1/LBM/lbm_lib/smtc_modem_core/radio_planner/src/radio_planner_stats.h:128:20:rp_stats_set_rx_timestamp	1
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_lora_cad_bt.c:128:6:smtc_lora_cad_bt_init	5
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_lora_cad_bt.c:168:24:smtc_lora_cad_bt_set_parameters	5
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_lora_cad_bt.c:194:6:smtc_lora_cad_bt_get_parameters	1
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_lora_cad_bt.c:202:6:smtc_lora_cad_bt_set_state	1
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_lora_cad_bt.c:207:6:smtc_lora_cad_bt_get_state	1
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_lora_cad_bt.c:212:6:smtc_lora_cad_bt_listen_channel	16
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_lora_cad_bt.c:344:21:smtc_cad_get_obj	2
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_lora_cad_bt.c:361:13:smtc_cad_bt_launch_radio_callback_for_rp	5
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_lora_cad_bt.c:382:13:smtc_lora_cad_bt_rp_callback	9
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_lora_cad_bt.c:464:13:smtc_lora_cad_bt_reset_to_difs_phase	1
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_lora_cad_bt.c:471:13:smtc_lora_cad_bt_channel_is_free	1
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/services/smtc_lora_cad_bt.c:477:17:smtc_lora_cad_bt_get_symbol_duration_us	16

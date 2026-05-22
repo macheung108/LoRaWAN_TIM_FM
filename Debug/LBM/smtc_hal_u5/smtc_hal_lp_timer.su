@@ -1,0 +1,9 @@
+../LBM/smtc_hal_u5/smtc_hal_lp_timer.c:94:6:hal_lp_timer_init	24	static
+../LBM/smtc_hal_u5/smtc_hal_lp_timer.c:119:6:hal_lp_timer_start	40	static
+../LBM/smtc_hal_u5/smtc_hal_lp_timer.c:136:6:hal_lp_timer_stop	16	static
+../LBM/smtc_hal_u5/smtc_hal_lp_timer.c:141:6:hal_lp_timer_irq_enable	16	static
+../LBM/smtc_hal_u5/smtc_hal_lp_timer.c:146:6:hal_lp_timer_irq_disable	16	static
+../LBM/smtc_hal_u5/smtc_hal_lp_timer.c:151:6:LPTIM1_IRQHandler	8	static
+../LBM/smtc_hal_u5/smtc_hal_lp_timer.c:162:6:LPTIM2_IRQHandler	8	static
+../LBM/smtc_hal_u5/smtc_hal_lp_timer.c:173:6:HAL_LPTIM_MspInit	24	static
+../LBM/smtc_hal_u5/smtc_hal_lp_timer.c:197:6:HAL_LPTIM_MspDeInit	16	static

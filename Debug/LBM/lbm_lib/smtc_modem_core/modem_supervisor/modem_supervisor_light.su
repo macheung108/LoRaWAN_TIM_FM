@@ -1,0 +1,16 @@
+../LBM/lbm_lib/smtc_modem_core/modem_supervisor/modem_supervisor_light.c:146:6:modem_supervisor_init	16	static
+../LBM/lbm_lib/smtc_modem_core/modem_supervisor/modem_supervisor_light.c:176:6:modem_supervisor_init_callback	24	static
+../LBM/lbm_lib/smtc_modem_core/modem_supervisor/modem_supervisor_light.c:193:6:modem_supervisor_abort_tasks_in_range	24	static
+../LBM/lbm_lib/smtc_modem_core/modem_supervisor/modem_supervisor_light.c:218:14:modem_supervisor_remove_task	16	static
+../LBM/lbm_lib/smtc_modem_core/modem_supervisor/modem_supervisor_light.c:230:14:modem_supervisor_add_task	24	static
+../LBM/lbm_lib/smtc_modem_core/modem_supervisor/modem_supervisor_light.c:252:16:modem_supervisor_get_task	4	static
+../LBM/lbm_lib/smtc_modem_core/modem_supervisor/modem_supervisor_light.c:260:10:modem_supervisor_engine	32	static
+../LBM/lbm_lib/smtc_modem_core/modem_supervisor/modem_supervisor_light.c:319:6:modem_supervisor_get_modem_is_suspended	16	static
+../LBM/lbm_lib/smtc_modem_core/modem_supervisor/modem_supervisor_light.c:324:6:modem_supervisor_set_modem_is_suspended	16	static
+../LBM/lbm_lib/smtc_modem_core/modem_supervisor/modem_supervisor_light.c:329:17:modem_supervisor_get_modem_mute_with_priority_parameter	16	static
+../LBM/lbm_lib/smtc_modem_core/modem_supervisor/modem_supervisor_light.c:334:6:modem_supervisor_set_modem_mute_with_priority_parameter	16	static
+../LBM/lbm_lib/smtc_modem_core/modem_supervisor/modem_supervisor_light.c:347:17:supervisor_check_user_alarm	16	static
+../LBM/lbm_lib/smtc_modem_core/modem_supervisor/modem_supervisor_light.c:367:17:supervisor_run_lorawan_engine	24	static
+../LBM/lbm_lib/smtc_modem_core/modem_supervisor/modem_supervisor_light.c:386:17:supervisor_find_next_task	56	static
+../LBM/lbm_lib/smtc_modem_core/modem_supervisor/modem_supervisor_light.c:498:13:supervisor_idle_task_on_launch	16	static
+../LBM/lbm_lib/smtc_modem_core/modem_supervisor/modem_supervisor_light.c:501:13:supervisor_idle_task_on_update	16	static

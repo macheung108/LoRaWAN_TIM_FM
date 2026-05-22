@@ -1,0 +1,9 @@
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/fifo_ctrl.c:80:6:fifo_ctrl_init	1
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/fifo_ctrl.c:87:6:fifo_ctrl_clear	1
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/fifo_ctrl.c:98:6:fifo_ctrl_print_stat	1
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/fifo_ctrl.c:111:10:fifo_ctrl_get_nb_elt	1
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/fifo_ctrl.c:116:10:fifo_ctrl_get_free_space	1
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/fifo_ctrl.c:121:22:fifo_ctrl_get	1
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/fifo_ctrl.c:133:22:fifo_ctrl_set	1
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/fifo_ctrl.c:142:29:ctrl_set	7
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/fifo_ctrl.c:214:29:ctrl_get	14

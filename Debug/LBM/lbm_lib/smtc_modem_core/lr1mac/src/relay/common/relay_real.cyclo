@@ -1,0 +1,2 @@
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/relay/common/relay_real.c:299:25:region_us_915_relay_get_default	3
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/relay/common/relay_real.c:397:18:smtc_relay_get_default_channel_config	2

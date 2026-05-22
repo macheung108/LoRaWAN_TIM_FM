@@ -1,0 +1,6 @@
+../LBM/lbm_lib/smtc_modem_core/lorawan_manager/lorawan_send_management.c:134:6:lorawan_send_management_services_init	24	static
+../LBM/lbm_lib/smtc_modem_core/lorawan_manager/lorawan_send_management.c:145:6:lorawan_send_add_task	40	static
+../LBM/lbm_lib/smtc_modem_core/lorawan_manager/lorawan_send_management.c:181:6:lorawan_send_remove_task	16	static
+../LBM/lbm_lib/smtc_modem_core/lorawan_manager/lorawan_send_management.c:192:13:lorawan_send_management_service_on_launch	64	static
+../LBM/lbm_lib/smtc_modem_core/lorawan_manager/lorawan_send_management.c:221:13:lorawan_send_management_service_on_update	24	static
+../LBM/lbm_lib/smtc_modem_core/lorawan_manager/lorawan_send_management.c:251:16:lorawan_send_management_service_downlink_handler	16	static

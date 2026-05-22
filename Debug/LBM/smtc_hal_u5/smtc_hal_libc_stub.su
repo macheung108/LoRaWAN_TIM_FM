@@ -1,0 +1,5 @@
+../LBM/smtc_hal_u5/smtc_hal_libc_stub.c:75:31:_close	16	static
+../LBM/smtc_hal_u5/smtc_hal_libc_stub.c:80:31:_lseek	24	static
+../LBM/smtc_hal_u5/smtc_hal_libc_stub.c:85:31:_read	24	static
+../LBM/smtc_hal_u5/smtc_hal_libc_stub.c:90:31:_write	24	static
+../LBM/smtc_hal_u5/smtc_hal_libc_stub.c:95:31:_isatty	16	static

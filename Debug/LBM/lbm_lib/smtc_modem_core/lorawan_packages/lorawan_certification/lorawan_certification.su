@@ -1,0 +1,10 @@
+../LBM/lbm_lib/smtc_modem_core/lorawan_packages/lorawan_certification/lorawan_certification.c:204:6:lorawan_certification_services_init	48	static
+../LBM/lbm_lib/smtc_modem_core/lorawan_packages/lorawan_certification/lorawan_certification.c:251:29:lorawan_certification_get_enabled	24	static
+../LBM/lbm_lib/smtc_modem_core/lorawan_packages/lorawan_certification/lorawan_certification.c:266:29:lorawan_certification_set_enabled	40	static
+../LBM/lbm_lib/smtc_modem_core/lorawan_packages/lorawan_certification/lorawan_certification.c:307:13:lorawan_certification_service_on_launch	56	static
+../LBM/lbm_lib/smtc_modem_core/lorawan_packages/lorawan_certification/lorawan_certification.c:375:13:lorawan_certification_service_on_update	48	static
+../LBM/lbm_lib/smtc_modem_core/lorawan_packages/lorawan_certification/lorawan_certification.c:411:16:lorawan_certification_service_downlink_handler	72	static
+../LBM/lbm_lib/smtc_modem_core/lorawan_packages/lorawan_certification/lorawan_certification.c:511:33:lorawan_certification_get_ctx_from_stack_id	24	static
+../LBM/lbm_lib/smtc_modem_core/lorawan_packages/lorawan_certification/lorawan_certification.c:527:13:lorawan_certification_init	16	static
+../LBM/lbm_lib/smtc_modem_core/lorawan_packages/lorawan_certification/lorawan_certification.c:536:50:lorawan_certification_parser	96	static
+../LBM/lbm_lib/smtc_modem_core/lorawan_packages/lorawan_certification/lorawan_certification.c:978:13:lorawan_certification_build_beacon_rx_status_ind	24	static

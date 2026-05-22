@@ -1,0 +1,4 @@
+../LBM/lbm_lib/smtc_modem_core/modem_services/relay_service/lorawan_relay_tx_service.c:160:6:lorawan_relay_tx_services_init	32	static
+../LBM/lbm_lib/smtc_modem_core/modem_services/relay_service/lorawan_relay_tx_service.c:188:13:lorawan_relay_tx_service_on_launch	16	static
+../LBM/lbm_lib/smtc_modem_core/modem_services/relay_service/lorawan_relay_tx_service.c:193:13:lorawan_relay_tx_service_on_update	16	static
+../LBM/lbm_lib/smtc_modem_core/modem_services/relay_service/lorawan_relay_tx_service.c:198:16:lorawan_relay_tx_service_downlink_handler	48	static

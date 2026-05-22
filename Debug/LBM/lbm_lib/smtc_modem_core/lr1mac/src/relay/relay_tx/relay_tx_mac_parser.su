@@ -1,0 +1,2 @@
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/relay/relay_tx/relay_tx_mac_parser.c:106:6:relay_tx_mac_parser	16	static
+../LBM/lbm_lib/smtc_modem_core/lr1mac/src/relay/relay_tx/relay_tx_mac_parser.c:116:13:relay_tx_mac_update_config_ed_parser	48	static

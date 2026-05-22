@@ -1,0 +1,9 @@
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/modem_event_utilities.c:83:6:modem_event_init	2
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/modem_event_utilities.c:92:9:get_modem_event_count	2
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/modem_event_utilities.c:102:9:get_modem_event_status	2
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/modem_event_utilities.c:111:6:set_modem_event_count_and_status	2
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/modem_event_utilities.c:120:6:increment_modem_event_count_and_status	3
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/modem_event_utilities.c:133:6:decrement_asynchronous_msgnumber	2
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/modem_event_utilities.c:145:9:get_asynchronous_msgnumber	1
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/modem_event_utilities.c:150:6:increment_asynchronous_msgnumber	4
+../LBM/lbm_lib/smtc_modem_core/modem_utilities/modem_event_utilities.c:175:9:get_last_msg_event	2

@@ -1,0 +1,6 @@
+../LBM/radio_hal/sx126x_hal.c:100:21:sx126x_hal_write	4
+../LBM/radio_hal/sx126x_hal.c:131:21:sx126x_hal_read	3
+../LBM/radio_hal/sx126x_hal.c:152:21:sx126x_hal_reset	1
+../LBM/radio_hal/sx126x_hal.c:162:21:sx126x_hal_wakeup	1
+../LBM/radio_hal/sx126x_hal.c:173:13:sx126x_hal_wait_on_busy	2
+../LBM/radio_hal/sx126x_hal.c:180:13:sx126x_hal_check_device_ready	2

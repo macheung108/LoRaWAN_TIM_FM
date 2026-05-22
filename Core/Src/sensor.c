@@ -26,6 +26,9 @@
 #include "sensor.h"
 #include <math.h>
 #include <string.h>
+#include "smtc_hal_dbg_trace.h"
+
+
 
 /* ========================================================================== */
 /*                         Hardware Configuration                             */
@@ -70,15 +73,11 @@ static const struct {
 /* ========================================================================== */
 /*                         Constants (from your sensor.c)                     */
 /* ========================================================================== */
-//ADC_HandleTypeDef hadc1;
-//uint16_t adc1_buffer[ADC_BUF_LEN];
 
+#define ADC_OVERSAMPLE_COUNT  1024
 
-//#define ADC_OVERSAMPLE_COUNT  1024
-//
-//static volatile uint16_t adc_buffer[ADC_OVERSAMPLE_COUNT];
-//static volatile uint8_t  adc_done = 0;
-
+static volatile uint16_t adc_buffer[ADC_OVERSAMPLE_COUNT];
+static volatile uint8_t  adc_done = 0;
 
 
 typedef struct {
@@ -130,13 +129,12 @@ static const rref_entry_t rref_table[] = {
 static const int num_rref_entries = sizeof(rref_table) / sizeof(rref_table[0]);
 
 // ADC parameters
-//static const double full_scale = 1048575.0;  // MCP3551 20-bit
-static const float full_scale = 16383.0;  // ADC1 14-bit
-
+static const double full_scale = 1048575.0;  // MCP3551 20-bit
+//static const double full_scale = 262143.0;  // 2^18 - 1
 
 static const int sample_count = 8;           // Samples to average
 static const unsigned long settle_ms = 200;  // Settling time after mask change
-static const float target_norm = 0.50;      // Target 50% of full scale
+static const double target_norm = 0.50;      // Target 50% of full scale
 static const double tol_norm = 0.10;         // ±10% tolerance
 
 // Calibration storage (per sensor)
@@ -173,21 +171,7 @@ static void clear_all_pins(void)
     }
 }
 
-//static double compute_parallel_ohms(uint16_t mask)
-//{
-//  double inv_sum = 0.0;
-//
-//  for (int i = 0; i < num_resistors; ++i)
-//  {
-//    if (mask & (1U << i))
-//    {
-//      inv_sum += 1.0 / resistor_ohms[i];
-//    }
-//  }
-//  return (inv_sum > 0.0) ? (1.0 / inv_sum) : 0.0;
-//}
-
-static float compute_parallel_ohms(uint16_t mask)
+static double compute_parallel_ohms(uint16_t mask)
 {
   double inv_sum = 0.0;
 
@@ -203,51 +187,89 @@ static float compute_parallel_ohms(uint16_t mask)
 
 static void print_mask(uint16_t mask)
 {
-    printf("{ ");
+    SMTC_HAL_TRACE_INFO("{ ");
 
     for (int i = 0; i < num_resistors; ++i)
     {
         if (mask & (1u << i))
         {
-            printf("%s ", resistor_names[i]);
+            SMTC_HAL_TRACE_INFO("%s ", resistor_names[i]);
         }
     }
 
-    printf("}\r\n");
+    SMTC_HAL_TRACE_INFO("}\r\n");
 }
 
 /**
  * @brief Set resistor network mask
  * @param mask Bitmask of resistors to enable (bit i = resistor i)
  */
+//static void set_resistor_mask(uint16_t mask)
+//{
+//    GPIO_InitTypeDef GPIO_InitStruct = {0};
+//
+//    // TODO: Port from your Renesas code
+//    for(int i = 0; i < num_resistors; ++i)
+//    {
+//        const bool enable = (mask & (1u << i)) != 0u;
+//        GPIO_TypeDef* port = pin_map[i].port;
+//        uint16_t pin       = pin_map[i].pin;
+//
+//
+//        if (enable)
+//        {
+//            /* Configure as output, then drive HIGH */
+//            GPIO_InitStruct.Pin   = pin;
+//            GPIO_InitStruct.Mode  = GPIO_MODE_OUTPUT_PP;
+//            GPIO_InitStruct.Pull  = GPIO_NOPULL;
+//            GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+//            HAL_GPIO_Init(port, &GPIO_InitStruct);
+//
+//            /* Drive HIGH */
+//            HAL_GPIO_WritePin(port, pin, GPIO_PIN_SET);
+////            SMTC_HAL_TRACE_INFO("Resistor %d: ON\r\r\n", i);
+//        }
+//        else
+//        {
+//            /* Configure as input (high-Z) */
+//            GPIO_InitStruct.Pin  = pin;
+//            GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+//            GPIO_InitStruct.Pull = GPIO_NOPULL;
+//            HAL_GPIO_Init(port, &GPIO_InitStruct);
+//        }
+//    }
+//}
+
 static void set_resistor_mask(uint16_t mask)
 {
     GPIO_InitTypeDef GPIO_InitStruct = {0};
 
-    // TODO: Port from your Renesas code
-    for(int i = 0; i < num_resistors; ++i)
+//    SMTC_HAL_TRACE_INFO("Setting mask 0x%02X on pins:\n", mask);
+
+    for (int i = 0; i < num_resistors; ++i)
     {
         const bool enable = (mask & (1u << i)) != 0u;
         GPIO_TypeDef* port = pin_map[i].port;
         uint16_t pin       = pin_map[i].pin;
 
+//        SMTC_HAL_TRACE_INFO("  R[%d] %s: port=0x%08X pin=0x%04X\n",
+//            i, resistor_names[i], (uint32_t)port, pin);
 
         if (enable)
         {
-            /* Configure as output, then drive HIGH */
             GPIO_InitStruct.Pin   = pin;
             GPIO_InitStruct.Mode  = GPIO_MODE_OUTPUT_PP;
             GPIO_InitStruct.Pull  = GPIO_NOPULL;
             GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
             HAL_GPIO_Init(port, &GPIO_InitStruct);
-
-            /* Drive HIGH */
             HAL_GPIO_WritePin(port, pin, GPIO_PIN_SET);
-//            printf("Resistor %d: ON\r\r\n", i);
+
+            // Verify it actually went high
+//            SMTC_HAL_TRACE_INFO("    -> SET, readback=%d\n",
+//                HAL_GPIO_ReadPin(port, pin));
         }
         else
         {
-            /* Configure as input (high-Z) */
             GPIO_InitStruct.Pin  = pin;
             GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
             GPIO_InitStruct.Pull = GPIO_NOPULL;
@@ -275,7 +297,7 @@ static void select_mux_channel(uint8_t id)
         // HAL_GPIO_WritePin(EN_MX2_PORT, EN_MX2_PIN, GPIO_PIN_RESET);
     }
 
-    printf("Selected MUX channel for sensor %d\r\n", id);
+    SMTC_HAL_TRACE_INFO("Selected MUX channel for sensor %d\r\n", id);
 }
 
 /**
@@ -320,191 +342,63 @@ static void select_mux_channel(uint8_t id)
  * @brief Read and average multiple ADC samples
  * @return Averaged ADC code
  */
-//static double read_adc_average(int samples)
-//{
-//    const uint32_t poll_delay_ms = 2u;
-//    const uint32_t timeout_ms    = 2000u;
-//
-//    if (samples <= 0)
-//    {
-//        samples = sample_count;
-//    }
-//
-//    double   sum = 0.0;
-//    int      got = 0;
-//    uint32_t waited_ms = 0u;
-//
-//    while ((got < samples) && (waited_ms <= timeout_ms))
-//    {
-//        int32_t code = mcp3551_read();
-//
-//
-//
-//
-//        if (code != INT32_MIN)
-//        {
-//            /* Valid conversion */
-//#if defined(CONFIG_DEBUG_SENSOR_ADC_RAW)
-//            int32_t adc_mV = mcp3551_mV(code, 3480);
-//            printf("ADC: %ld, mV: %ld\r\n", code, adc_mV);
-//#endif
-////            printf("ADC: %ld\r\n", code);
-//            sum += (double)code;
-//            ++got;
-//        }
-//        else
-//        {
-//            /* Not ready yet — back off */
-//            HAL_Delay(poll_delay_ms);
-//            waited_ms += poll_delay_ms;
-//        }
-//    }
-//
-//    return (got > 0) ? (sum / (double)got) : 0.0;
-//}
-
-//static int32_t adc1_read(void)
-//{
-//    const int      OVERSAMPLE  = 64;        // 64 samples → +3 bits effective
-//    const uint32_t TIMEOUT_MS  = 100;
-//
-//    uint64_t sum = 0;
-//
-//    for (int i = 0; i < OVERSAMPLE; i++)
-//    {
-//        HAL_ADC_Start(&hadc1);
-//
-//        if (HAL_ADC_PollForConversion(&hadc1, TIMEOUT_MS) != HAL_OK)
-//        {
-//            HAL_ADC_Stop(&hadc1);
-//            return INT32_MIN;
-//        }
-//
-//        sum += HAL_ADC_GetValue(&hadc1);
-//        HAL_ADC_Stop(&hadc1);
-//
-//        HAL_Delay(1);
-//    }
-//
-//    uint32_t averaged = (uint32_t)(sum / OVERSAMPLE);
-//
-//    /* Scale 14-bit (0..16383) → 20-bit (0..1048575) to match MCP3551 full_scale */
-//    int32_t code = (int32_t)(averaged << 6);   // 14 + 6 = 20-bit
-//
-//    return code;
-//}
-
-int32_t adc1_read(void)
+static double read_adc_average(int samples)
 {
-    const int      OVERSAMPLE = 64;
-    const uint32_t TIMEOUT_MS = 100;
+    const uint32_t poll_delay_ms = 2u;
+    const uint32_t timeout_ms    = 2000u;
 
-    uint64_t sum = 0;
-
-    for (int i = 0; i < OVERSAMPLE; i++)
+    if (samples <= 0)
     {
-        HAL_StatusTypeDef start_status = HAL_ADC_Start(&hadc1);
-        if (start_status != HAL_OK)
-        {
-            printf("ADC Start failed i=%d status=%d\r\n", i, start_status);
-            HAL_ADC_Stop(&hadc1);
-            HAL_Delay(1);
-            continue;
-        }
-
-        HAL_StatusTypeDef poll_status = HAL_ADC_PollForConversion(&hadc1, TIMEOUT_MS);
-        if (poll_status != HAL_OK)
-        {
-            printf("ADC Poll failed i=%d status=%d\r\n", i, poll_status);
-            HAL_ADC_Stop(&hadc1);
-            HAL_Delay(1);
-            continue;
-        }
-
-        uint32_t val = HAL_ADC_GetValue(&hadc1);
-//        printf("ADC sample[%d] = %lu\r\n", i, val);  // ← does this change?
-
-        sum += val;
-        HAL_ADC_Stop(&hadc1);
-        HAL_Delay(1);
+        samples = sample_count;
     }
 
-    uint32_t averaged = (uint32_t)(sum / OVERSAMPLE);
-    int32_t  code     = (int32_t)(averaged << 6);
+    double   sum = 0.0;
+    int      got = 0;
+    uint32_t waited_ms = 0u;
 
-    printf("ADC averaged=%lu code=%ld\r\n", averaged, code);
+    while ((got < samples) && (waited_ms <= timeout_ms))
+    {
+        int32_t code = mcp3551_read();
 
-    return code;
+
+        if (code != INT32_MIN)
+        {
+            /* Valid conversion */
+#if defined(CONFIG_DEBUG_SENSOR_ADC_RAW)
+            int32_t adc_mV = mcp3551_mV(code, 3480);
+            SMTC_HAL_TRACE_INFO("ADC: %ld, mV: %ld\r\n", code, adc_mV);
+#endif
+//            SMTC_HAL_TRACE_INFO("ADC: %ld\r\n", code);
+            sum += (double)code;
+            ++got;
+        }
+        else
+        {
+            /* Not ready yet — back off */
+            HAL_Delay(poll_delay_ms);
+            waited_ms += poll_delay_ms;
+        }
+    }
+
+//    SMTC_HAL_TRACE_INFO("ADC: %.3f\r\n", sum);
+
+
+    return (got > 0) ? (sum / (double)got) : 0.0;
 }
 
-//static double read_adc_average(int samples)
+//static double read_adc_average(int count)
 //{
-//    if (samples <= 0) samples = sample_count;
+//    (void)count;
 //
-//    double   sum = 0.0;
-//    int      got = 0;
-//    uint32_t waited_ms = 0u;
+//    adc_filter_init();
 //
-//    while ((got < samples) && (waited_ms <= 2000u))
-//    {
-//        int32_t code = adc1_read();
+//    // One window = one CIC output with our config
+//    adc_acquire_start_window();
+//    const uint32_t *buf = adc_acquire_wait_window();
 //
-////        HAL_StatusTypeDef start_status = HAL_ADC_Start(&hadc1);
-////
-////        HAL_StatusTypeDef poll_status = HAL_ADC_PollForConversion(&hadc1, HAL_MAX_DELAY);
-////
-////
-////        uint32_t code = HAL_ADC_GetValue(&hadc1);
+//    adc_filter_process_batch(buf, adc_acquire_sample_count());
 //
-//        if (code != INT32_MIN)
-//        {
-//            sum += (double)code;
-//            ++got;
-//        }
-//        else
-//        {
-//            HAL_Delay(2);
-//            waited_ms += 2;
-//        }
-//    }
-//
-//    return (got > 0) ? (sum / (double)got) : 0.0;
-//}
-
-//static float read_adc_average(int samples)
-//{
-//    if (samples <= 0) samples = sample_count;
-//
-//    float sum = 0.0;
-//    int    got = 0;
-//
-//    HAL_ADC_Stop(&hadc1);  // ensure clean state
-//
-//    for (int i = 0; i < samples; i++)
-//    {
-//        if (HAL_ADC_Start(&hadc1) != HAL_OK)
-//        {
-//            HAL_ADC_Stop(&hadc1);
-//            HAL_Delay(2);
-//            continue;
-//        }
-//
-//        if (HAL_ADC_PollForConversion(&hadc1, 100) != HAL_OK)
-//        {
-//            HAL_ADC_Stop(&hadc1);
-//            HAL_Delay(2);
-//            continue;
-//        }
-//
-//
-//        sum += (float)HAL_ADC_GetValue(&hadc1);
-//        got++;
-//
-//        HAL_ADC_Stop(&hadc1);
-//        HAL_Delay(1);
-//    }
-//
-//    return (got > 0) ? (sum / (float)got) : 0.0;
+//    return (double)adc_filter_get_output();
 //}
 
 //static float read_adc_oversample(void)
@@ -616,7 +510,6 @@ void sensor_hw_deinit(void)
 
 bool sensor_adaptive_select(uint8_t id)
 {
-
 //    uint8_t mux_channel = 0;
 //
 //    if (id < 4)
@@ -633,8 +526,10 @@ bool sensor_adaptive_select(uint8_t id)
     // EEPROM intentionally ignored
     // Force skip to search phase
 
+
     clear_all_pins();
     HAL_Delay(50);
+
 
     /* ============================= */
     /* 2) Search lookup table        */
@@ -651,44 +546,44 @@ bool sensor_adaptive_select(uint8_t id)
         set_resistor_mask(mask);
         HAL_Delay(settle_ms);
 
-//        double raw  = read_adc_average(8);
-//        double norm = raw / full_scale;
-//        double diff = fabs(norm - target_norm);
-//
-//        double rref = compute_parallel_ohms(mask);
-//
-//        /* Divider equation:
-//           Rx = (raw * Rref) / (FS - raw) */
-//        double rx = 0.0;
-//        if ((raw > 0.0) && (raw < full_scale) && (rref > 0.0))
-//        {
-//            rx = (raw * rref) / (full_scale - raw);
-//        }
 
-        //testing
-        float raw  = read_adc_average(8);
-//        float raw = read_adc_oversample();
+        double raw  = read_adc_average(8);
+        double norm = raw / full_scale;
+        double diff = fabs(norm - target_norm);
 
-        float norm = raw / full_scale;
-        float diff = fabs(norm - target_norm);
+        double rref = compute_parallel_ohms(mask);
 
-        float rref = compute_parallel_ohms(mask);
 
         /* Divider equation:
            Rx = (raw * Rref) / (FS - raw) */
-
-        float rx = 0.0;
+        double rx = 0.0;
         if ((raw > 0.0) && (raw < full_scale) && (rref > 0.0))
         {
             rx = (raw * rref) / (full_scale - raw);
         }
 
+        //testing
+//        float raw = read_adc_oversample();
+//
+//        float norm = raw / full_scale;
+//        float diff = fabs(norm - target_norm);
+//
+//        float rref = compute_parallel_ohms(mask);
+//
+//        /* Divider equation:
+//           Rx = (raw * Rref) / (FS - raw) */
+//
+//        float rx = 0.0;
+//        if ((raw > 0.0) && (raw < full_scale) && (rref > 0.0))
+//        {
+//            rx = (raw * rref) / (full_scale - raw);
+//        }
 
 
 //        /* 10k ID resistor detection */
 //        if (rx < 150000.0)
 //        {
-//            printf("10k ID resistor detected at sensor %u -> stopping\r\n", id);
+//            SMTC_HAL_TRACE_INFO("10k ID resistor detected at sensor %u -> stopping\r\n", id);
 //
 //            clear_all_pins();
 //            HAL_Delay(2000);
@@ -696,13 +591,13 @@ bool sensor_adaptive_select(uint8_t id)
 //            return false;   // signal end
 //        }
 
-        printf("Tried ");
+        SMTC_HAL_TRACE_INFO("Tried ");
         print_mask(mask);
-        printf(" => Rref=%.1f, norm=%.6f\r\n",
+        SMTC_HAL_TRACE_INFO(" => Rref=%.1f, norm=%.6f\r\n",
                rref_table[i].ohms,
                norm);
 
-        printf("raw=%.0f, full_scale=%.0f, norm=%.6f\r\n", raw, full_scale, norm);
+        SMTC_HAL_TRACE_INFO("raw=%.0f, full_scale=%.0f, norm=%.6f\r\n", raw, full_scale, norm);
 
         if (diff < best_diff)
         {
@@ -720,9 +615,9 @@ bool sensor_adaptive_select(uint8_t id)
 
     set_resistor_mask(best_mask);
 
-    printf("=== Selected best ===\r\n");
+    SMTC_HAL_TRACE_INFO("=== Selected best ===\r\n");
     print_mask(best_mask);
-    printf(" S%u Rref=%.1f, norm=%.6f\r\n",
+    SMTC_HAL_TRACE_INFO(" S%u Rref=%.1f, norm=%.6f\r\n",
            id,
            compute_parallel_ohms(best_mask),
            best_norm);
@@ -747,11 +642,13 @@ leak_data_t sensor_measurement_loop(uint8_t id)
 //
 //    mux_select_channel(mux_channel);
 
+
+
     // Load and apply resistor mask
     clear_all_pins();
     uint16_t mask = saved_mask;
     set_resistor_mask(mask);
-    printf("Loaded mask: ");
+    SMTC_HAL_TRACE_INFO("Loaded mask: ");
     print_mask(mask);
 
 
@@ -761,37 +658,35 @@ leak_data_t sensor_measurement_loop(uint8_t id)
     static int current_alarm_level = 0;
 
 
-    // Acquire ADC reading
-//    double raw  = read_adc_average(8);
-//    double norm = raw / full_scale;
-//
-//    // Compute Rref from mask
-//    double rref = compute_parallel_ohms(mask);
-//
-//    // Compute Rx using divider equation: Rx = (raw * Rref) / (FS - raw)
-//    double rx = 0.0;
-//    if ((raw > 0.0) && (raw < full_scale) && (rref > 0.0))
-//    {
-//        rx = (raw * rref) / (full_scale - raw);
-//    }
+//    // Acquire ADC reading
+    double raw  = read_adc_average(8);
+    double norm = raw / full_scale;
 
-    //testing
-    float raw  = read_adc_average(8);
-//    float raw = read_adc_oversample();
+    // Compute Rref from mask
+    double rref = compute_parallel_ohms(mask);
 
-    float norm = raw / full_scale;
-
-    float rref = compute_parallel_ohms(mask);
-
-    /* Divider equation:
-       Rx = (raw * Rref) / (FS - raw) */
-
-    float rx = 0.0;
+    // Compute Rx using divider equation: Rx = (raw * Rref) / (FS - raw)
+    double rx = 0.0;
     if ((raw > 0.0) && (raw < full_scale) && (rref > 0.0))
     {
         rx = (raw * rref) / (full_scale - raw);
     }
 
+    //testing
+//    float raw = read_adc_oversample();
+//
+//    float norm = raw / full_scale;
+//
+//    float rref = compute_parallel_ohms(mask);
+//
+//    /* Divider equation:
+//       Rx = (raw * Rref) / (FS - raw) */
+//
+//    float rx = 0.0;
+//    if ((raw > 0.0) && (raw < full_scale) && (rref > 0.0))
+//    {
+//        rx = (raw * rref) / (full_scale - raw);
+//    }
 
     // Load baseline and compute difference
     double baseline = saved_baseline;
@@ -848,9 +743,9 @@ leak_data_t sensor_measurement_loop(uint8_t id)
     }
 
     // Debug output
-    printf("Meas raw=%.1f, norm=%.6f, Rref=%.1f, Rx=%.1f\r\n",
+    SMTC_HAL_TRACE_INFO("Meas raw=%.1f, norm=%.6f, Rref=%.1f, Rx=%.1f\r\n",
            raw, norm, rref, rx);
-    printf("baseline=%.6f, diff=%.2f%%, level=%d, status=%d\r\n",
+    SMTC_HAL_TRACE_INFO("baseline=%.6f, diff=%.2f%%, level=%d, status=%d\r\n",
            baseline, diff, current_alarm_level, (int)status);
 
     // Pack result
@@ -870,7 +765,7 @@ double battery_measurement_loop(uint8_t b_id)
     if (b_id >= 3)
         return 0.0;
 
-    printf("Reading battery %d\r\n", b_id);
+    SMTC_HAL_TRACE_INFO("Reading battery %d\r\n", b_id);
 
     // TODO:
     // 1. Select battery MUX channel
@@ -879,4 +774,69 @@ double battery_measurement_loop(uint8_t b_id)
 
     // Stub: return typical value
     return 3.6;  // Volts
+}
+
+
+void sensor_gpio_init(void)
+{
+    // Enable clocks for all ports used
+    __HAL_RCC_GPIOC_CLK_ENABLE();
+    __HAL_RCC_GPIOA_CLK_ENABLE();
+    __HAL_RCC_GPIOB_CLK_ENABLE();
+
+    GPIO_InitTypeDef gpio = {0};
+
+    // PC2 = ADC1_IN3 (sensor signal input)
+    gpio.Pin  = GPIO_PIN_2;
+    gpio.Mode = GPIO_MODE_ANALOG;
+    gpio.Pull = GPIO_NOPULL;
+    HAL_GPIO_Init(GPIOC, &gpio);
+
+    __HAL_RCC_ADC1_CLK_ENABLE();
+    __HAL_RCC_GPDMA1_CLK_ENABLE();
+
+    // MCP3551 CS (PC9) - output high (__deselected__)
+    gpio.Pin   = MCP3551CS_Pin;
+    gpio.Mode  = GPIO_MODE_OUTPUT_PP;
+    gpio.Pull  = GPIO_PULLUP;
+    gpio.Speed = GPIO_SPEED_FREQ_LOW;
+    HAL_GPIO_WritePin(MCP3551CS_GPIO_Port, MCP3551CS_Pin, GPIO_PIN_SET);
+    HAL_GPIO_Init(MCP3551CS_GPIO_Port, &gpio);
+
+    // Resistor network pins - start as input (high-Z)
+    gpio.Mode = GPIO_MODE_INPUT;
+    gpio.Pull = GPIO_NOPULL;
+    for (int i = 0; i < 7; i++)
+    {
+        gpio.Pin = pin_map[i].pin;
+        HAL_GPIO_Init(pin_map[i].port, &gpio);
+    }
+
+//    SMTC_HAL_TRACE_INFO("R0 CH0: port=0x%08X pin=0x%04X (expect PC0=0x%08X 0x%04X)\n",
+//        (uint32_t)RESISTOR_NETWORK_CHANNEL_0_GPIO_Port, RESISTOR_NETWORK_CHANNEL_0_Pin,
+//        (uint32_t)GPIOC, GPIO_PIN_0);
+//    SMTC_HAL_TRACE_INFO("R1 CH1: port=0x%08X pin=0x%04X (expect PC1=0x%08X 0x%04X)\n",
+//        (uint32_t)RESISTOR_NETWORK_CHANNEL_1_GPIO_Port, RESISTOR_NETWORK_CHANNEL_1_Pin,
+//        (uint32_t)GPIOC, GPIO_PIN_1);
+//    SMTC_HAL_TRACE_INFO("R2 CH2: port=0x%08X pin=0x%04X (expect PB0=0x%08X 0x%04X)\n",
+//        (uint32_t)RESISTOR_NETWORK_CHANNEL_2_GPIO_Port, RESISTOR_NETWORK_CHANNEL_2_Pin,
+//        (uint32_t)GPIOB, GPIO_PIN_0);
+//    SMTC_HAL_TRACE_INFO("R3 CH3: port=0x%08X pin=0x%04X (expect PA4=0x%08X 0x%04X)\n",
+//        (uint32_t)RESISTOR_NETWORK_CHANNEL_3_GPIO_Port, RESISTOR_NETWORK_CHANNEL_3_Pin,
+//        (uint32_t)GPIOA, GPIO_PIN_4);
+//    SMTC_HAL_TRACE_INFO("R4 CH4: port=0x%08X pin=0x%04X (expect PA1=0x%08X 0x%04X)\n",
+//        (uint32_t)RESISTOR_NETWORK_CHANNEL_4_GPIO_Port, RESISTOR_NETWORK_CHANNEL_4_Pin,
+//        (uint32_t)GPIOA, GPIO_PIN_1);
+//    SMTC_HAL_TRACE_INFO("R5 CH5: port=0x%08X pin=0x%04X (expect PA2=0x%08X 0x%04X)\n",
+//        (uint32_t)RESISTOR_NETWORK_CHANNEL_5_GPIO_Port, RESISTOR_NETWORK_CHANNEL_5_Pin,
+//        (uint32_t)GPIOA, GPIO_PIN_2);
+//    SMTC_HAL_TRACE_INFO("R6 CH6: port=0x%08X pin=0x%04X (expect PC6=0x%08X 0x%04X)\n",
+//        (uint32_t)RESISTOR_NETWORK_CHANNEL_6_GPIO_Port, RESISTOR_NETWORK_CHANNEL_6_Pin,
+//        (uint32_t)GPIOC, GPIO_PIN_6);
+
+}
+
+double read_sensor(int s)
+{
+	return read_adc_average(s);
 }

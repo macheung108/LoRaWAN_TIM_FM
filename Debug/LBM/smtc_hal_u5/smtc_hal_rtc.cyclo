@@ -1,0 +1,12 @@
+../LBM/smtc_hal_u5/smtc_hal_rtc.c:161:6:hal_rtc_init	3
+../LBM/smtc_hal_u5/smtc_hal_rtc.c:213:10:hal_rtc_get_time_s	1
+../LBM/smtc_hal_u5/smtc_hal_rtc.c:219:10:hal_rtc_get_time_ms	1
+../LBM/smtc_hal_u5/smtc_hal_rtc.c:229:6:hal_rtc_wakeup_timer_set_ms	2
+../LBM/smtc_hal_u5/smtc_hal_rtc.c:244:6:hal_rtc_wakeup_timer_stop	1
+../LBM/smtc_hal_u5/smtc_hal_rtc.c:254:17:rtc_tick_2_100us	1
+../LBM/smtc_hal_u5/smtc_hal_rtc.c:262:17:rtc_ms_2_wakeup_timer_tick	1
+../LBM/smtc_hal_u5/smtc_hal_rtc.c:271:17:rtc_get_calendar_time	1
+../LBM/smtc_hal_u5/smtc_hal_rtc.c:281:11:rtc_get_timestamp_in_ticks	3
+../LBM/smtc_hal_u5/smtc_hal_rtc.c:321:6:RTC_IRQHandler	1
+../LBM/smtc_hal_u5/smtc_hal_rtc.c:353:6:HAL_RTC_MspInit	1
+../LBM/smtc_hal_u5/smtc_hal_rtc.c:364:6:HAL_RTC_MspDeInit	1
